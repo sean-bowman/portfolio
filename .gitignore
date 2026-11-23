@@ -46,6 +46,10 @@ yarn.lock
 .env.local
 .env.*.local
 
+# Python bytecode from the export tools
+__pycache__/
+*.pyc
+
 # Astro build output and generated types
 dist/
 build/
