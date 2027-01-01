@@ -8,7 +8,7 @@
 
 // Used by the favicon endpoint and the role illustrations. The wall in heroNet.json is the
 // NOVA worked example in throat radii (tools/exportNovaNet.py): the chamber runs to
-// x = -2.15 at r = 1.78, the throat sits at x = 0, r = 1, and the bell ends at x = 15.9,
+// x = -2.2 at r = 1.78, the throat sits at x = 0, r = 1, and the bell ends at x = 15.9,
 // r = 6.325. The wall is split at the throat and each section is normalized to unit length
 // and unit change in radius, which keeps its true shape. A drawing then places the chamber,
 // throat, and exit where it needs them; each section maps linearly in each direction, so a
@@ -42,7 +42,7 @@ function normalized(points) {
     return points.map(([x, r]) => [(x - x0) / (x1 - x0), (r - 1) / (r1 - 1)]);
 }
 
-// The resampled wall has no point exactly at the throat; insert it at x = 0, r = 1
+// Both sections start at the throat, x = 0, r = 1
 const converging = normalized([[0, 1], ...wall.filter(([x]) => x < 0).reverse()]);
 const diverging = normalized([[0, 1], ...wall.filter(([x]) => x > 0)]);
 

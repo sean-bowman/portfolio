@@ -17,7 +17,7 @@ example (NOVA docs/NozzleContourValidation.md). Its checks are on the export: th
 radius against the delivered area ratio, and every line inside the wall.
 
 Usage (from githubPagesSite/, NOVA checked out beside it):
-    python tools/exportNovaNet.py            solve the worked example (about two minutes)
+    python tools/exportNovaNet.py            solve the worked example (about three minutes)
     python tools/exportNovaNet.py --pickled  reuse the nozzle the last solve pickled
 
 Author: Sean Bowman
