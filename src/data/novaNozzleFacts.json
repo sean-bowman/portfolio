@@ -1,20 +1,21 @@
 {
+  "novaVersion": "0.1.17",
   "thrustKn": 100,
   "propellants": "LOX/LH2",
   "chamberPressureMpa": 6.89,
   "mixtureRatio": 5.5,
   "expansionRatio": 40.0,
   "lengthFraction": 0.8,
-  "regenEndAreaRatio": 40.0,
-  "coolantCircuit": "oneAndHalfPass",
   "inletAreaRatio": 3.0,
   "channelCount": 60,
   "downChannelCount": 60,
-  "turnaroundSectionMm": 12.0,
   "channelType": "circle",
   "coolant": "Hydrogen",
+  "returnBendRadiusMm": 8.6,
+  "inletManifoldBoreMm": 31,
+  "outletVoluteBoreMm": 54,
   "throatRadiusMm": 50.5,
   "exitRadiusMm": 319.3,
-  "overallLengthMm": 1180,
-  "overallDiameterMm": 723
+  "overallLengthMm": 1211,
+  "overallDiameterMm": 676
 }

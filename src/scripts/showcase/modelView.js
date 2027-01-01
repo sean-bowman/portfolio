@@ -51,12 +51,13 @@ const edgeThresholdDeg = 35;
  */
 
 /**
- * Solid shows the outside of the part; jacket makes the walls translucent so the coolant
- * passages inside show; lines is a hidden-line drawing from the lines in the model file.
+ * Solid shows the outside of the part, whose closed walls hide the coolant passages, so those
+ * are left out of the draw; jacket makes the walls translucent so the passages inside show;
+ * lines is a hidden-line drawing from the lines in the model file.
  * @type {Record<string, RenderMode>}
  */
 const modes = {
-    solid: { walls: 'shaded', coolant: true, drawing: false, edgeOpacity: 0.9 },
+    solid: { walls: 'shaded', coolant: false, drawing: false, edgeOpacity: 0.9 },
     jacket: { walls: 'translucent', coolant: true, drawing: false, edgeOpacity: 0.55 },
     lines: { walls: 'hidden', coolant: false, drawing: true, edgeOpacity: 0.95 }
 };
@@ -227,7 +228,7 @@ export class ModelView {
         // One mesh per slice, yielding between them, so normals and edge extraction never
         // hold the main thread for long
         for (const mesh of meshes) {
-            // NOVA's surfaces carry positions only; smooth normals come from the mesh
+            // An STL or a surface with positions only takes smooth normals from the mesh
             if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
             if (this._roleOf(mesh) === 'coolant') {
                 mesh.material = this._coolantMaterial;
